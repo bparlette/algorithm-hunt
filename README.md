@@ -9,8 +9,9 @@ whether a much stronger modern open-weights coding model, on a single Colab
 A100, can compensate for a search budget ~1000× smaller — and still
 *discover*, not merely refine.
 
-Short answer so far: **the pipeline works, discovery is hard, and the most
-interesting results came from measuring our own setup honestly.**
+Final answer (wrapped Dec 11, 2026): **pipeline works, no discovery, no
+record.** Most interesting results came from measuring our own setup
+honestly. Full wrap: [`docs/LESSONS.md`](docs/LESSONS.md).
 
 ## Headline results
 
@@ -37,10 +38,12 @@ Unequal circles in a unit square, maximizing sum of radii. Records from
 
 | N | Record Σr | Our best | Gap |
 |---:|---:|---:|---:|
-| 25 | 2.587275055266 | 2.576637489656 (gen 8) | −0.411% |
-| 28 | 2.737739985536 | in progress | — |
-| 30 | 2.842668747462 | in progress | — |
-| 36 | 3.121754486102 | queued | — |
+| 25 | 2.587275055266 | 2.577365 (LP radii) | −0.383% |
+| 28 | 2.737739985536 | 2.716649 (gen 3) | −0.77% |
+| 30 | 2.842668747462 | **2.836627 (gen 0)** | **−0.213%** |
+| 57 | 3.954683754499 | 3.928135 (CPU ref 10s) | −0.671% |
+
+Gen-0 best proves harness math (LP + joint SLP + Apollonian), not evolution.
 
 ### 3. Bin packing: pipeline works, no discovery yet (Phases 4–6)
 
@@ -53,8 +56,8 @@ strategy inexpressible. See [`docs/CALIBRATION.md`](docs/CALIBRATION.md).
 
 ## Video
 
-<!-- TODO: explainer video link -->
-*Explainer video coming — Phase 2 → 7 arc, ~2 minutes.*
+[Explainer video](video/algorithm-hunt-explainer.mp4) — Phase 4 → 7 arc,
+101.5 seconds, 1920×1080 (ffprobe-measured).
 
 ## How to reproduce
 
@@ -135,6 +138,7 @@ paired CI excluding 0), or **pipeline works** — never blurred.
 
 ### Docs
 
+- [`docs/LESSONS.md`](docs/LESSONS.md) — final wrap, search-volume lesson
 - [`docs/CALIBRATION.md`](docs/CALIBRATION.md) — evaluator vs literature
 - [`docs/PHASE7-DESIGN.md`](docs/PHASE7-DESIGN.md) — pre-registered design
 - [`docs/PACKING-SOFTNESS.md`](docs/PACKING-SOFTNESS.md) — target selection
